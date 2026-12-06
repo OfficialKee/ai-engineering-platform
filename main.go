@@ -8,6 +8,23 @@ import (
 )
 
 func main() {
+	type ChatResponse struct {
+		ID      string `json:"id"`
+		Model   string `json:"model"`
+		Choices []struct {
+			Index   int `json:"index"`
+			Message struct {
+				Role    string `json:"role"`
+				Content string `json:"content"`
+			} `json:"message"`
+			FinishReason string `json:"finish_reason"`
+		} `json:"choices"`
+		Usage struct {
+			PromptTokens     int `json:"prompt_tokens"`
+			CompletionTokens int `json:"completion_tokens"`
+			TotalTokens      int `json:"total_tokens"`
+		} `json:"usage"`
+	}
 	client := &http.Client{}
 
 	data := strings.NewReader(`{
@@ -36,10 +53,10 @@ func main() {
 	}
 	defer resp.Body.Close()
 
-	var aiResponse interface{}
+	var aiResponse ChatResponse
 	if err := json.NewDecoder(resp.Body).Decode(&aiResponse); err != nil {
 		fmt.Println(err)
 	}
-	fmt.Println(aiResponse)
+	fmt.Println(aiResponse.Choices[0].Message.Content)
 
 }
