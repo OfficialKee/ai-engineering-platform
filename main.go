@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strings"
@@ -34,6 +35,11 @@ func main() {
 		fmt.Println(err)
 	}
 	defer resp.Body.Close()
-	fmt.Println(resp.Body)
+
+	var aiResponse interface{}
+	if err := json.NewDecoder(resp.Body).Decode(&aiResponse); err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(aiResponse)
 
 }
